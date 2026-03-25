@@ -1,0 +1,38 @@
+import speech_recognition as sr
+import pyttsx3
+
+recognizer = sr.Recognizer()
+engine = pyttsx3.init()
+
+correct_word = "education"
+
+with sr.Microphone() as source:
+    print("Say the word:")
+    engine.say("Please say the word")
+    engine.runAndWait()
+    audio = recognizer.listen(source)
+
+try:
+    spoken_text = recognizer.recognize_google(audio)
+    print("You said:", spoken_text)
+
+    if spoken_text.lower() == correct_word.lower():
+        print("Correct Pronunciation")
+        engine.say("Correct pronunciation")
+        engine.say("You said")
+        engine.say(spoken_text)
+
+    else:
+        print("Wrong Pronunciation")
+        engine.say("Wrong pronunciation")
+        engine.say("You said")
+        engine.say(spoken_text)
+        engine.say("The correct pronunciation is")
+        engine.say(correct_word)   # This line speaks correct word
+
+    engine.runAndWait()
+
+except:
+    print("Could not understand audio")
+    engine.say("Sorry, I could not understand")
+    engine.runAndWait()
